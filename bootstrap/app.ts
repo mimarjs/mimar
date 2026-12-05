@@ -1,0 +1,29 @@
+// The application: how users sign in, its routes, its middleware and its providers. Everything else is found by
+// convention, and the framework's own settings come from .env.
+import { Application } from 'mimar'
+import { HandleInertiaRequests } from 'app/http/middleware/handle-inertia-requests'
+import { User } from 'app/models/user'
+import { AppServiceProvider } from 'app/providers/app-service-provider'
+import web from 'app/routes/web'
+
+export const app = Application.configure({ basePath: `${import.meta.dirname}/..` })
+    .withAuth((auth) => {
+        auth.session(User)
+    })
+    .withRouting((routing) => {
+        routing.web(web).health('/up')
+    })
+    .withMiddleware((middleware) => {
+        middleware.web.append(HandleInertiaRequests)
+    })
+    .withProviders([AppServiceProvider])
+    .create()
+
+declare module 'mimar' {
+    interface Register {
+        // auth.user() is a User everywhere.
+        user: User
+        // Every page's props include what HandleInertiaRequests shares.
+        inertia: typeof HandleInertiaRequests
+    }
+}

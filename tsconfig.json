@@ -1,0 +1,21 @@
+{
+    // The server's code, as Node runs it: Node strips the types and ignores this file, which is for type checking only.
+    // The browser's code in resources/js has its own configuration, resources/js/tsconfig.json.
+    "compilerOptions": {
+        "target": "es2024",
+        "lib": ["es2024", "esnext.temporal"],
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "strict": true,
+        "exactOptionalPropertyTypes": true,
+        "noUncheckedIndexedAccess": true,
+        "noImplicitOverride": true,
+        "erasableSyntaxOnly": true,
+        "verbatimModuleSyntax": true,
+        "allowImportingTsExtensions": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "types": ["node"]
+    },
+    "include": ["main.ts", "app", "bootstrap", "config", "database", "routes", "resources/views", "tests", "vite.config.ts"]
+}

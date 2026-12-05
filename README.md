@@ -1,0 +1,32 @@
+# Mimar application
+
+The application `npm create mimar@latest` makes: a [Mimar](https://github.com/mimarjs/framework) server with React pages
+through Inertia, sign-up and sign-in, password reset, email verification, and account settings. Everything here is
+yours to change.
+
+## Starting
+
+```sh
+npm install
+cp .env.example .env
+npx mimar key:generate
+npx mimar migrate
+npm run dev
+```
+
+`npm run dev` runs the server, Vite and the route types together, and restarts the server when its code changes. Open
+http://localhost:8000.
+
+| Command | Does |
+| --- | --- |
+| `npm run dev` | The server, Vite's development server, and the route types for the pages |
+| `npm test` | The tests in `tests/` |
+| `npm run check` | Writes the route types, type-checks the server and the pages, and lints |
+| `npm run build` | The browser's assets and the server-rendering bundle |
+| `npm start` | The server, for production |
+
+The guides for the installed version of the framework are in `node_modules/mimar/docs`; `npx mimar docs` lists them.
+
+## License
+
+MIT

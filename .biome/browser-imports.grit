@@ -1,0 +1,25 @@
+// Browser code may import the types of server files, never their values: a value import would put the server's code,
+// and what it imports, in the bundle. The routes in app/generated and mimar/client are for the browser.
+language js
+
+or {
+    `import $names from $source`,
+    `export $names from $source`
+} as $statement where {
+    $filename <: r".*resources[/\\]js[/\\].*",
+    $source <: or {
+        r"['\"]app/.*['\"]",
+        r"['\"]mimar['\"]",
+        r"['\"]mimar/.*['\"]"
+    },
+    not $source <: or {
+        r"['\"]app/resources/.*['\"]",
+        r"['\"]app/generated/.*['\"]",
+        r"['\"]mimar/client['\"]"
+    },
+    not $statement <: or {
+        r"(?s)import\s+type\s.*",
+        r"(?s)export\s+type\s.*"
+    },
+    register_diagnostic(span=$source, message="Browser code imports only the types of server files: write import type. A value import would put server code in the bundle.")
+}

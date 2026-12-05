@@ -1,0 +1,66 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+defaults:
+    run:
+        shell: bash
+
+jobs:
+    check:
+        name: Check and test (${{ matrix.os }})
+        runs-on: ${{ matrix.os }}
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, windows-latest]
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  path: app
+            # Until the first alpha is on npm, the application runs against the framework's main branch, packed as npm
+            # would publish it.
+            - uses: actions/checkout@v5
+              with:
+                  repository: mimarjs/framework
+                  path: framework
+            - uses: pnpm/action-setup@v4
+              with:
+                  package_json_file: framework/package.json
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: "26.x"
+            - name: Pack the framework
+              working-directory: framework
+              run: |
+                  pnpm install --frozen-lockfile
+                  pnpm build
+                  pnpm pack --pack-destination ..
+            - name: Install
+              working-directory: app
+              run: |
+                  npm pkg set "dependencies.mimar=file:$(ls ../mimar-*.tgz)"
+                  npm install --no-fund
+            - name: Set up .env
+              working-directory: app
+              run: |
+                  cp .env.example .env
+                  npx mimar key:generate
+            - run: npm run check
+              working-directory: app
+            - run: npm test
+              working-directory: app
+            - run: npm run build
+              working-directory: app
+            - run: npm audit --audit-level=moderate
+              working-directory: app

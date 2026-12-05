@@ -1,0 +1,14 @@
+import { defineFactory } from 'mimar/factory'
+import { Password } from 'mimar/hash'
+import { User } from 'app/models/user'
+
+/** Users who verified their address, with the password “password”. */
+export const users = defineFactory(User, (fake) => ({
+    name: fake.name(),
+    email: fake.unique.email().toLowerCase(),
+    emailVerifiedAt: fake.past(),
+    password: new Password('password'),
+}))
+
+/** Users who have not verified their address yet. */
+export const unverified = users.state({ emailVerifiedAt: null })
