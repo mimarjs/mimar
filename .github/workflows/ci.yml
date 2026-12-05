@@ -58,6 +58,9 @@ jobs:
                   npx mimar key:generate
             - run: npm run check
               working-directory: app
+            - name: The generated routes are up to date
+              run: npx mimar types --check
+              working-directory: app
             - run: npm test
               working-directory: app
             - run: npm run build
