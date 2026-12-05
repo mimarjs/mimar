@@ -1,6 +1,6 @@
 # Mimar application
 
-The application `npm create mimar@latest` makes: a [Mimar](https://github.com/mimarjs/framework) server with React pages
+The application `npx create-mimar@latest` makes: a [Mimar](https://github.com/mimarjs/framework) server with React pages
 through Inertia, sign-up and sign-in, password reset, email verification, and account settings. Everything here is
 yours to change.
 
