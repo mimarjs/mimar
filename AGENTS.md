@@ -1,0 +1,55 @@
+# Mimar application
+
+A [Mimar](https://github.com/mimarjs/framework) application: a TypeScript server on Node.js, with React pages through Inertia, Tailwind CSS 4 and server-side rendering.
+
+Mimar follows Laravel's design, but it is new, so **do not guess its API from Laravel PHP, AdonisJS, NestJS or Express.** The guides for the installed version are in `node_modules/mimar/docs/` (`npx mimar docs --path` prints the folder, `npx mimar docs <topic>` prints one guide). Read `documentation.md`, the index, then the guide for the feature, before you use an API this application does not already use.
+
+## Where things go
+
+| Thing                    | Place                                                                                | Generator (`npx mimar …`)              |
+| ------------------------ | ------------------------------------------------------------------------------------ | -------------------------------------- |
+| Routes                   | `routes/web.ts` (pages); `routes/api.ts` (JSON under `/api`, added by `install:api`) |                                        |
+| Handlers                 | `app/http/handlers/<resource>.ts`, one exported function per action                  | `make:handler posts --resource`        |
+| Validation inputs        | In the handler file; `app/http/inputs/` when several handlers share one              |                                        |
+| Models                   | `app/models/<model>.ts`, one per file                                                | `make:model Post --migration --policy` |
+| Policies                 | `app/policies/<model>-policy.ts`                                                     | `make:policy Post`                     |
+| Migrations               | `database/migrations/`                                                               | `make:migration create_posts_table`    |
+| Factories, seeders       | `database/factories/<model>.ts`, `database/seeders/`                                 | `make:factory Post`, `make:seeder`     |
+| Middleware               | `app/http/middleware/`                                                               | `make:middleware`                      |
+| Multi-step domain work   | `app/actions/<domain>.ts`, plain async functions                                     |                                        |
+| Services, startup checks | `app/providers/app-service-provider.ts`                                              |                                        |
+| Your own settings        | `config/<name>.ts` with `defineConfig`                                               |                                        |
+| Pages                    | `resources/js/pages/<Resource>/<Page>.tsx`                                           |                                        |
+| Components, layouts      | `resources/js/components/`, `resources/js/layouts/`                                  |                                        |
+| Tests                    | `tests/feature/<resource>.test.ts`, setup in `tests/setup.ts`                        | `make:test posts`                      |
+
+## Checking your work
+
+- `npm run check` writes the route types (`.mimar/routes.ts`), type-checks the server and the pages, and lints with Biome. `npx biome check --write .` fixes formatting.
+- `npm test` runs every test; `npx mimar test tests/feature/posts.test.ts` or `--filter="drafts"` runs some.
+- After adding a migration, run `npx mimar migrate`. Tests migrate their own database.
+- A task is done when `npm run check` and `npm test` both pass.
+
+## Conventions
+
+- Check sibling files first and follow the patterns already here.
+- Resources have the seven actions: `index`, `create`, `store`, `show`, `edit`, `update`, `destroy`. An operation that is not one of them is a resource of its own under the record (`published-posts.ts` with `store` and `destroy`, on `/posts/{post}/publication`), not a custom verb.
+- Handlers stay thin: validate, authorize, do the work (a model call, or an action function), return a response.
+- Every input says who may send it: `.authorize(anyone)`, `.authorize(authenticated)`, or `.authorize(() => can(PostPolicy.create))`. A handler that loads a record calls `authorize(PostPolicy.update, post)` before it validates.
+- Services are bound in a provider and read with `resolve(Key)`.
+- Never read `process.env`: put settings in `config/`.
+- Never use `Date`: use `now()`, `today()` and `Temporal`, so that tests control the clock.
+- Import the application's files as `app/…` without `.ts` (`app/models/post`). Pages and components are imported with their `.tsx` (`app/resources/js/components/button.tsx`). Pages import server code with `import type` only.
+- Links come from handlers, never from written paths: `route(posts.show, { post })` or `redirectRoute(…)` on the server; `routes.posts.show({ post: post.id })` from `app/generated/routes` in pages.
+- Write few comments: only a non-obvious _why_.
+
+## Skills
+
+Load the skill under `.agents/skills/` for the area you work on:
+
+- `writing-mimar-apps`: finding the guides, where things go, resource handlers, actions, the container, configuration.
+- `database-and-models`: models, columns, relationships, queries, migrations, factories.
+- `validation-and-input`: inputs, rules, authorization of input, query strings, uploads.
+- `auth-and-authorization`: sessions, protected routes, policies, API tokens (`install:api`).
+- `testing-mimar-apps`: feature tests, factories, fakes, the checklist for each endpoint.
+- `inertia-frontend`: pages, `PageProps<typeof handler>`, `<Form>`, shared props, links.
