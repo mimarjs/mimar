@@ -21,6 +21,9 @@ export default function AppLayout({ title, children }: { title: string; children
                     <Link href={routes.dashboard.show()} className={link}>
                         Dashboard
                     </Link>
+                    <Link href={routes.settings.profile.edit()} className={link}>
+                        Settings
+                    </Link>
                     <span className="ms-auto text-sm text-zinc-600 dark:text-zinc-400">{auth.user?.name}</span>
                     <Link href={routes.auth.login.destroy()} as="button" className={link}>
                         Sign out

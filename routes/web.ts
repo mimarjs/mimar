@@ -6,6 +6,8 @@ import * as password from 'app/http/handlers/auth/password'
 import * as register from 'app/http/handlers/auth/register'
 import * as verification from 'app/http/handlers/auth/verification'
 import * as dashboard from 'app/http/handlers/dashboard'
+import * as passwordSettings from 'app/http/handlers/settings/password'
+import * as profile from 'app/http/handlers/settings/profile'
 import * as welcome from 'app/http/handlers/welcome'
 
 export default (route: Router) => {
@@ -28,6 +30,13 @@ export default (route: Router) => {
         route.get('/verify-email', verification.show)
         route.post('/verify-email', verification.store).middleware(throttle({ perMinute: 6 }))
         route.get('/verify-email/{id}/{hash}', verification.update).middleware(throttle({ perMinute: 6 }))
+
+        // An unverified user can still correct a mistyped address.
+        route.get('/settings/profile', profile.edit)
+        route.patch('/settings/profile', profile.update)
+        route.delete('/settings/profile', profile.destroy)
+        route.get('/settings/password', passwordSettings.edit)
+        route.put('/settings/password', passwordSettings.update).middleware(throttle({ perMinute: 6 }))
 
         // The rest of the application: for users whose address is verified.
         route.group({ middleware: [verified()] }, (route) => {
