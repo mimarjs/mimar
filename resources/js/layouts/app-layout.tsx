@@ -22,6 +22,9 @@ export default function AppLayout({ title, children }: { title: string; children
                         Dashboard
                     </Link>
                     <span className="ms-auto text-sm text-zinc-600 dark:text-zinc-400">{auth.user?.name}</span>
+                    <Link href={routes.auth.login.destroy()} as="button" className={link}>
+                        Sign out
+                    </Link>
                 </nav>
             </header>
             <main className="mx-auto max-w-5xl px-6 py-8">{children}</main>
