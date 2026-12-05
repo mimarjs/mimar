@@ -25,6 +25,9 @@ http://localhost:8000.
 | `npm run build` | The browser's assets and the server-rendering bundle                     |
 | `npm start`     | The server, for production                                               |
 
+An API for a mobile app or another client: `npx mimar install:api` adds bearer tokens, `routes/api.ts` under `/api`, and
+their tests.
+
 The guides for the installed version of the framework are in `node_modules/mimar/docs`; `npx mimar docs` lists them.
 
 ## License
