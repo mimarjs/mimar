@@ -1,0 +1,7 @@
+# Every text file is checked out with LF line endings, on Windows too, where Git would otherwise write CRLF and Biome's
+# formatter would report every file. Git detects binary files and leaves them alone.
+* text=auto eol=lf
+
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
