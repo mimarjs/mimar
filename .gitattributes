@@ -5,3 +5,6 @@
 *.css diff=css
 *.html diff=html
 *.md diff=markdown
+
+# Left out of the release archive that create-mimar downloads: the starter's own CI is not the new application's.
+/.github export-ignore

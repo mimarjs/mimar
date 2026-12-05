@@ -1,9 +1,9 @@
 import { users } from 'app/database/factories/user'
 import { test } from 'app/tests/setup'
 
-test('the welcome page renders for a guest', async (app) => {
+test('the welcome page renders for a guest, with the name from APP_NAME', { env: { APP_NAME: 'Corner Shop' } }, async (app) => {
     const response = await app.get('/')
-    response.assertOk().assertInertia('Welcome', (page) => page.where('auth.user', null).where('name', 'Mimar'))
+    response.assertOk().assertInertia('Welcome', (page) => page.where('auth.user', null).where('name', 'Corner Shop'))
 })
 
 test('the welcome page knows who is signed in', async (app) => {

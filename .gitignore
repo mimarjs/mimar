@@ -8,8 +8,13 @@
 /public/storage
 /bootstrap/ssr
 /bootstrap/cache
+.DS_Store
+
+# The starter repository commits no lockfile, and its CI packs the framework into a tarball. create-mimar removes this
+# block from a new application, which commits its own lockfile.
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+bun.lock
+bun.lockb
 *.tgz
-.DS_Store
