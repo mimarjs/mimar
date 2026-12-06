@@ -51,5 +51,6 @@ Load the skill under `.agents/skills/` for the area you work on:
 - `database-and-models`: models, columns, relationships, queries, migrations, factories.
 - `validation-and-input`: inputs, rules, authorization of input, query strings, uploads.
 - `auth-and-authorization`: sessions, protected routes, policies, API tokens (`install:api`).
+- `queues-and-workflows`: jobs and workers, events and listeners, scheduled tasks, the cache and locks.
 - `testing-mimar-apps`: feature tests, factories, fakes, the checklist for each endpoint.
 - `inertia-frontend`: pages, `PageProps<typeof handler>`, `<Form>`, shared props, links.

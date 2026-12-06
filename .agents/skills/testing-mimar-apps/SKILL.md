@@ -102,3 +102,4 @@ test('a user writes a post', async (app) => {
 - A service of your own: `const billing = app.swap(Billing, new FakeBilling())` in the test, or `register(app)` in `tests/setup.ts` for every test.
 - Time: `app.freezeTime(Temporal.Instant.from('2026-06-01T12:00:00Z'))`, `app.travel('25 hours')`, `app.travelTo(instant)`. Never sleep.
 - Commands: `(await app.command('app:send-digest')).assertSuccessful()`.
+- Jobs, events and scheduled tasks: `queue.fake()`, `events.fake()`, `app.work()` and `app.runSchedule()`, in the `queues-and-workflows` skill.
