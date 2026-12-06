@@ -1,7 +1,7 @@
 // Helpers for the tests: the links in the mail a test sent, signing in through the form, and a second browser.
 import assert from 'node:assert/strict'
-import { type MailFake, ResetPasswordMail, VerifyEmailMail } from 'mimar/mail'
-import { TestApplication } from 'mimar/testing'
+import { type MailFake, ResetPasswordMail, VerifyEmailMail } from 'mimarjs/mail'
+import { TestApplication } from 'mimarjs/testing'
 
 /** A URL's path and query, to request it from the test client. */
 function local(url: string): string {

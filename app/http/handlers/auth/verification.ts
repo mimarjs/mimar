@@ -1,7 +1,7 @@
-import { auth, verification } from 'mimar/auth'
-import { back, type HttpRequest } from 'mimar/http'
-import { inertia } from 'mimar/inertia'
-import { redirectRoute } from 'mimar/routing'
+import { auth, verification } from 'mimarjs/auth'
+import { back, type HttpRequest } from 'mimarjs/http'
+import { inertia } from 'mimarjs/inertia'
+import { redirectRoute } from 'mimarjs/routing'
 import * as dashboard from 'app/http/handlers/dashboard'
 
 /** Where verified() sends a user whose address is not verified yet. */

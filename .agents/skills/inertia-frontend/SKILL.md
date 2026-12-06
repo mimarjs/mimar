@@ -23,8 +23,8 @@ Reuse the layouts and components before writing new ones. A type used by one pag
 
 ## Server to page
 
-- A handler renders with `inertia.render('Posts/Show', { post, canEdit })` from `mimar/inertia`. Pass only what the page needs. Hidden columns (`password`) never reach the page.
-- The page types its props from the handler: `PageProps<typeof show>` from `mimar/client`, importing the handler with `import type`. Never import server code as a value in `resources/js/` (lint refuses it). Models arrive as their columns, timestamps as ISO strings, a paginator as `{ data, currentPage, links, … }`.
+- A handler renders with `inertia.render('Posts/Show', { post, canEdit })` from `mimarjs/inertia`. Pass only what the page needs. Hidden columns (`password`) never reach the page.
+- The page types its props from the handler: `PageProps<typeof show>` from `mimarjs/client`, importing the handler with `import type`. Never import server code as a value in `resources/js/` (lint refuses it). Models arrive as their columns, timestamps as ISO strings, a paginator as `{ data, currentPage, links, … }`.
 - Shared props are on every page: `auth.user` (`null` for guests), `name`, `flash.status`, and `errors`. Use them through `PageProps`, or `usePage<SharedProps>().props` in a layout.
 - A message after a form: the handler returns `redirectRoute(show, { post }).with('status', 'Post saved.')` or `back().with('status', …)`. The page shows it with `{flash.status !== null && <Status>{flash.status}</Status>}`.
 - After POST, PUT, PATCH or DELETE, return a redirect. Validation failures redirect back by themselves, with errors per field.
@@ -37,7 +37,7 @@ Reuse the layouts and components before writing new ones. A type used by one pag
 
 ```tsx
 import { Form } from '@inertiajs/react'
-import type { PageProps } from 'mimar/client'
+import type { PageProps } from 'mimarjs/client'
 import { routes } from 'app/generated/routes'
 import type { edit } from 'app/http/handlers/posts'
 import { Button } from 'app/resources/js/components/button.tsx'

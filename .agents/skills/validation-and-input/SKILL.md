@@ -20,9 +20,9 @@ The guides: `validation.md` (rules, failures, messages, Precognition), `requests
 - A failure from a browser form redirects back (303) with the errors and the old input; from JSON or an `api` route it is a 422 in Laravel's shape. Inertia pages read the errors from `<Form>` or `useForm`.
 
 ```ts
-import { auth, authorize, can } from 'mimar/auth'
-import { back, type HttpRequest } from 'mimar/http'
-import { input, v } from 'mimar/validation'
+import { auth, authorize, can } from 'mimarjs/auth'
+import { back, type HttpRequest } from 'mimarjs/http'
+import { input, v } from 'mimarjs/validation'
 import { Post } from 'app/models/post'
 import { PostPolicy } from 'app/policies/post-policy'
 
@@ -63,7 +63,7 @@ export async function update(request: HttpRequest<{ post: string }>) {
 
 On every rule: `required`, `sometimes`, `requiredIf`, `check(fn)` (return a message to fail; may be async), `message({ max: '…' })`, `label('e-mail address')`. Rules across fields: `input({ … }).refine((values) => … ? { endsAt: 'The end comes after the start.' } : undefined)`.
 
-A check made by hand fails the same way: `throw ValidationError.withMessages({ email: 'These credentials do not match our records.' })` (from `mimar/validation`).
+A check made by hand fails the same way: `throw ValidationError.withMessages({ email: 'These credentials do not match our records.' })` (from `mimarjs/validation`).
 
 ## Query strings
 
@@ -75,4 +75,4 @@ There is no authorize step: the route authorizes reading. An invalid optional va
 
 ## In the browser
 
-`InputOf<typeof StorePost>` (from `mimar/client`, with `import type` for the input) types a `useForm` from the server's input. With `<Form>`, give each field the name the input expects; the errors arrive by field name. Export the input from the handler file when a page needs its type.
+`InputOf<typeof StorePost>` (from `mimarjs/client`, with `import type` for the input) types a `useForm` from the server's input. With `<Form>`, give each field the name the input expects; the errors arrive by field name. Export the input from the handler file when a page needs its type.

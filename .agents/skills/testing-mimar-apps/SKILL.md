@@ -98,7 +98,7 @@ test('a user writes a post', async (app) => {
 
 ## Fakes and time
 
-- Mail: `const sent = mail.fake()` (from `mimar/mail`) before the request, then `sent.assertSentTimes(VerifyEmailMail, 1)` or `sent.assertNothingSent()`. Keep the handle in a variable.
+- Mail: `const sent = mail.fake()` (from `mimarjs/mail`) before the request, then `sent.assertSentTimes(VerifyEmailMail, 1)` or `sent.assertNothingSent()`. Keep the handle in a variable.
 - A service of your own: `const billing = app.swap(Billing, new FakeBilling())` in the test, or `register(app)` in `tests/setup.ts` for every test.
 - Time: `app.freezeTime(Temporal.Instant.from('2026-06-01T12:00:00Z'))`, `app.travel('25 hours')`, `app.travelTo(instant)`. Never sleep.
 - Commands: `(await app.command('app:send-digest')).assertSuccessful()`.

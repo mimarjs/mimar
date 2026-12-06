@@ -1,4 +1,4 @@
-import { AuthManager } from 'mimar/auth'
+import { AuthManager } from 'mimarjs/auth'
 import { users } from 'app/database/factories/user'
 import { test } from 'app/tests/setup'
 

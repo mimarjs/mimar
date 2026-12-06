@@ -1,5 +1,5 @@
 import { Form, Link } from '@inertiajs/react'
-import type { PageProps } from 'mimar/client'
+import type { PageProps } from 'mimarjs/client'
 import { routes } from 'app/generated/routes'
 import type { edit } from 'app/http/handlers/settings/profile'
 import { Button } from 'app/resources/js/components/button.tsx'

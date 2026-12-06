@@ -1,8 +1,8 @@
-import { auth } from 'mimar/auth'
-import { hash } from 'mimar/hash'
-import { back, type HttpRequest } from 'mimar/http'
-import { inertia } from 'mimar/inertia'
-import { authenticated, input, v, ValidationError } from 'mimar/validation'
+import { auth } from 'mimarjs/auth'
+import { hash } from 'mimarjs/hash'
+import { back, type HttpRequest } from 'mimarjs/http'
+import { inertia } from 'mimarjs/inertia'
+import { authenticated, input, v, ValidationError } from 'mimarjs/validation'
 
 const UpdatePassword = input({
     currentPassword: v.password().required().min(1),

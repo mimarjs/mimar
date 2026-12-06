@@ -1,5 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react'
-import type { SharedProps } from 'mimar/client'
+import type { SharedProps } from 'mimarjs/client'
 import type { ReactNode } from 'react'
 import { routes } from 'app/generated/routes'
 import { Logo } from 'app/resources/js/components/logo.tsx'

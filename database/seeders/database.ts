@@ -1,4 +1,4 @@
-import { defineSeeder } from 'mimar/factory'
+import { defineSeeder } from 'mimarjs/factory'
 import { users } from 'app/database/factories/user'
 
 /** Sign in as test@example.com with the password “password”. */

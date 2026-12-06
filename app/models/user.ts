@@ -1,4 +1,4 @@
-import { column, Model } from 'mimar/model'
+import { column, Model } from 'mimarjs/model'
 
 export class User extends Model('users', {
     id: column.id(),

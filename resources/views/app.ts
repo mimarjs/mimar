@@ -1,7 +1,7 @@
 // The HTML document of a first visit: the page's head tags, the assets, and the page itself.
-import type { RootView } from 'mimar/inertia'
-import { type Html, html } from 'mimar/view'
-import { vite, viteReactRefresh } from 'mimar/vite'
+import type { RootView } from 'mimarjs/inertia'
+import { type Html, html } from 'mimarjs/view'
+import { vite, viteReactRefresh } from 'mimarjs/vite'
 
 export default function app({ head, body }: RootView): Html {
     return html`<!doctype html>

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mail, ResetPasswordMail } from 'mimar/mail'
+import { mail, ResetPasswordMail } from 'mimarjs/mail'
 import { users } from 'app/database/factories/user'
 import { test } from 'app/tests/setup'
 import { browser, resetLink, signIn } from 'app/tests/support'

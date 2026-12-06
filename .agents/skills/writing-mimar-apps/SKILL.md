@@ -8,10 +8,10 @@ description: Builds and changes Mimar application code using the installed frame
 
 ## 1. Read the installed guides
 
-The `mimar` package ships the guides for the exact version this application uses. Mimar is new and follows Laravel's design with its own API, so never guess an API from Laravel PHP, AdonisJS, NestJS or Express. Read the guide before you use a framework API that this application does not already use.
+The `mimarjs` package ships the guides for the exact version this application uses. Mimar is new and follows Laravel's design with its own API, so never guess an API from Laravel PHP, AdonisJS, NestJS or Express. Read the guide before you use a framework API that this application does not already use.
 
 ```sh
-npx mimar docs --path      # the folder: node_modules/mimar/docs/
+npx mimar docs --path      # the folder: node_modules/mimarjs/docs/
 npx mimar docs routing     # one guide, printed
 ```
 
@@ -94,11 +94,11 @@ A handler reads like a summary of the exchange:
 5. Respond: `inertia.render(…)` for a page, `redirectRoute(…)` after a change, `json(…)` for an API.
 
 ```ts
-import { auth, authorize, can } from 'mimar/auth'
-import type { HttpRequest } from 'mimar/http'
-import { inertia } from 'mimar/inertia'
-import { redirectRoute } from 'mimar/routing'
-import { input, v } from 'mimar/validation'
+import { auth, authorize, can } from 'mimarjs/auth'
+import type { HttpRequest } from 'mimarjs/http'
+import { inertia } from 'mimarjs/inertia'
+import { redirectRoute } from 'mimarjs/routing'
+import { input, v } from 'mimarjs/validation'
 import { Post } from 'app/models/post'
 import { PostPolicy } from 'app/policies/post-policy'
 
@@ -144,7 +144,7 @@ When work takes several steps, or a handler and a command both need it, write a 
 
 ```ts
 // app/actions/posts.ts
-import { now } from 'mimar'
+import { now } from 'mimarjs'
 import type { Post } from 'app/models/post'
 
 export async function publish(post: Post): Promise<Post> {
@@ -157,14 +157,14 @@ The handler calls `await publish(post)`. Do not wrap the function in a class.
 
 ## 4. The container, providers and settings
 
-- Bind a service in `app/providers/app-service-provider.ts` (`register(app) { app.singleton(Billing, () => new Billing(…)) }`) and read it with `resolve(Billing)` from `mimar`. Tests replace it with `app.swap(Billing, fake)`. See `container.md`, `providers.md`.
+- Bind a service in `app/providers/app-service-provider.ts` (`register(app) { app.singleton(Billing, () => new Billing(…)) }`) and read it with `resolve(Billing)` from `mimarjs`. Tests replace it with `app.swap(Billing, fake)`. See `container.md`, `providers.md`.
 - Settings come from `.env` through `config/` files: `export const services = defineConfig((env) => ({ stripe: { key: env.required('STRIPE_KEY') } }))`, read with `config(services).stripe.key`. Never read `process.env` in application code. The framework's own settings are environment variables listed in `configuration.md`. Add new variables to `.env.example`.
 - `bootstrap/app.ts` wires the application: users (`withAuth`), route files (`withRouting`), middleware (`withMiddleware`) and providers (`withProviders`).
 
 ## 5. Idioms
 
-- Time: `now()` and `today()` from `mimar`, values are `Temporal` (`Temporal.Instant` for timestamps). Never use `Date`: tests freeze and move the clock. Durations are strings: `'5 minutes'`, `'1 hour'`.
-- Imports of your own files: `app/models/post`, `app/http/handlers/posts`, `app/config/services`, without `.ts`. Framework imports by subpath: `mimar/http`, `mimar/model`, `mimar/auth`.
-- Errors that become responses: `abort(404)` and `abortUnless(condition, 403)` from `mimar`, `ModelNotFoundError` (from `findOrFail` and `fromRoute`), `ValidationError.withMessages({ field: 'message' })`, and the policy's `deny()` and `denyAsNotFound()`. See `errors.md`.
-- Raw SQL only through the `sql` tag from `mimar/db` (`database.md`), which binds every value. Never put user input into SQL text, and allow-list user-chosen sort columns.
+- Time: `now()` and `today()` from `mimarjs`, values are `Temporal` (`Temporal.Instant` for timestamps). Never use `Date`: tests freeze and move the clock. Durations are strings: `'5 minutes'`, `'1 hour'`.
+- Imports of your own files: `app/models/post`, `app/http/handlers/posts`, `app/config/services`, without `.ts`. Framework imports by subpath: `mimarjs/http`, `mimarjs/model`, `mimarjs/auth`.
+- Errors that become responses: `abort(404)` and `abortUnless(condition, 403)` from `mimarjs`, `ModelNotFoundError` (from `findOrFail` and `fromRoute`), `ValidationError.withMessages({ field: 'message' })`, and the policy's `deny()` and `denyAsNotFound()`. See `errors.md`.
+- Raw SQL only through the `sql` tag from `mimarjs/db` (`database.md`), which binds every value. Never put user input into SQL text, and allow-list user-chosen sort columns.
 - `npx mimar route:list` shows the routes; `npx mimar model:show Post` shows a model and its table; `npx mimar list` shows every command.
