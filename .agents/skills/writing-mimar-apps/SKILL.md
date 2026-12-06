@@ -31,8 +31,11 @@ Start with `documentation.md`, the index, or open the guide you need:
 | Inertia pages, Vite, server-rendered views | `inertia.md`, `vite.md`, `views.md`                                        |
 | Console commands, generators               | `console.md`                                                               |
 | Tests                                      | `testing.md`, `database-testing.md`                                        |
+| Jobs, events, scheduled tasks, cache       | `queues.md`, `events.md`, `scheduling.md`, `cache.md`, `redis.md`          |
 
-**Not in this version yet:** queues and jobs, events and listeners, scheduling, cache, file storage, notifications, broadcasting, workflows, the HTTP client and feature flags. Their `mimar/…` modules exist but export nothing. Do not invent their APIs. Do the work in the request, or tell the user that it needs a part of the framework that has not been released. Sending mail exists only for the sign-in flows: the verification and password reset mail.
+Jobs, events, scheduled tasks and the cache have their own skill: `queues-and-workflows`.
+
+**Not in this version yet:** file storage, notifications, broadcasting, durable workflows, the HTTP client and feature flags. Their `mimar/…` modules exist but export nothing. Do not invent their APIs. Do the work in the request or a job, or tell the user that it needs a part of the framework that has not been released. Mail goes through the `log` and `array` transports only: no SMTP or mail service yet.
 
 ## 2. Code style and files
 
