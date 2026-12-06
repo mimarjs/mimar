@@ -1,5 +1,5 @@
 // Browser code may import the types of server files, never their values: a value import would put the server's code,
-// and what it imports, in the bundle. The routes in app/generated and mimar/client are for the browser.
+// and what it imports, in the bundle. The routes in app/generated and mimarjs/client are for the browser.
 language js
 
 or {
@@ -9,13 +9,13 @@ or {
     $filename <: r".*resources[/\\]js[/\\].*",
     $source <: or {
         r"['\"]app/.*['\"]",
-        r"['\"]mimar['\"]",
-        r"['\"]mimar/.*['\"]"
+        r"['\"]mimarjs['\"]",
+        r"['\"]mimarjs/.*['\"]"
     },
     not $source <: or {
         r"['\"]app/resources/.*['\"]",
         r"['\"]app/generated/.*['\"]",
-        r"['\"]mimar/client['\"]"
+        r"['\"]mimarjs/client['\"]"
     },
     not $statement <: or {
         r"(?s)import\s+type\s.*",

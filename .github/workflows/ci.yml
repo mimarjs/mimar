@@ -17,8 +17,25 @@ defaults:
         shell: bash
 
 jobs:
+    # A change that spans repositories is checked against the framework's branch of the same name, when there is one,
+    # and against its main otherwise.
+    refs:
+        name: Branch of the framework
+        runs-on: ubuntu-latest
+        outputs:
+            framework: ${{ steps.refs.outputs.framework }}
+        steps:
+            - id: refs
+              env:
+                  BRANCH: ${{ github.head_ref || github.ref_name }}
+              run: |
+                  if git ls-remote --exit-code --heads https://github.com/mimarjs/framework "$BRANCH" > /dev/null; then
+                      echo "framework=$BRANCH" >> "$GITHUB_OUTPUT"
+                  fi
+
     check:
         name: Check and test (${{ matrix.os }})
+        needs: refs
         runs-on: ${{ matrix.os }}
         strategy:
             fail-fast: false
@@ -33,6 +50,7 @@ jobs:
             - uses: actions/checkout@v5
               with:
                   repository: mimarjs/framework
+                  ref: ${{ needs.refs.outputs.framework }}
                   path: framework
             - uses: pnpm/action-setup@v4
               with:
@@ -51,7 +69,7 @@ jobs:
             - name: Install
               working-directory: app
               run: |
-                  npm pkg set "dependencies.mimar=file:$(ls ../mimar-*.tgz)"
+                  npm pkg set "dependencies.mimarjs=file:$(ls ../mimarjs-*.tgz)"
                   npm install --no-fund
             - name: Set up .env
               working-directory: app

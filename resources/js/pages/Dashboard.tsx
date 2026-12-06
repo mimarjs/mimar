@@ -1,4 +1,4 @@
-import type { PageProps } from 'mimar/client'
+import type { PageProps } from 'mimarjs/client'
 import type { show } from 'app/http/handlers/dashboard'
 import { Status } from 'app/resources/js/components/status.tsx'
 import AppLayout from 'app/resources/js/layouts/app-layout.tsx'

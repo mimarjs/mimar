@@ -2,7 +2,7 @@
 
 A [Mimar](https://github.com/mimarjs/framework) application: a TypeScript server on Node.js, with React pages through Inertia, Tailwind CSS 4 and server-side rendering.
 
-Mimar follows Laravel's design, but it is new, so **do not guess its API from Laravel PHP, AdonisJS, NestJS or Express.** The guides for the installed version are in `node_modules/mimar/docs/` (`npx mimar docs --path` prints the folder, `npx mimar docs <topic>` prints one guide). Read `documentation.md`, the index, then the guide for the feature, before you use an API this application does not already use.
+Mimar follows Laravel's design, but it is new, so **do not guess its API from Laravel PHP, AdonisJS, NestJS or Express.** The guides for the installed version are in `node_modules/mimarjs/docs/` (`npx mimar docs --path` prints the folder, `npx mimar docs <topic>` prints one guide). Read `documentation.md`, the index, then the guide for the feature, before you use an API this application does not already use.
 
 ## Where things go
 

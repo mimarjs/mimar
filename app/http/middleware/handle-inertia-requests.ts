@@ -1,7 +1,7 @@
-import { config } from 'mimar'
-import { auth } from 'mimar/auth'
-import { inertia } from 'mimar/inertia'
-import { flash } from 'mimar/session'
+import { config } from 'mimarjs'
+import { auth } from 'mimarjs/auth'
+import { inertia } from 'mimarjs/inertia'
+import { flash } from 'mimarjs/session'
 import rootView from 'app/resources/views/app.ts'
 
 export const HandleInertiaRequests = inertia.middleware({

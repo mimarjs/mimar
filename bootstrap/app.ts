@@ -1,6 +1,6 @@
 // The application: how users sign in, its routes, its middleware and its providers. Everything else is found by
 // convention, and the framework's own settings come from .env.
-import { Application } from 'mimar'
+import { Application } from 'mimarjs'
 import * as login from 'app/http/handlers/auth/login'
 import * as verification from 'app/http/handlers/auth/verification'
 import * as dashboard from 'app/http/handlers/dashboard'
@@ -24,7 +24,7 @@ export const app = Application.configure({ basePath: `${import.meta.dirname}/..`
     .withProviders([AppServiceProvider])
     .create()
 
-declare module 'mimar' {
+declare module 'mimarjs' {
     interface Register {
         // auth.user() is a User everywhere.
         user: User

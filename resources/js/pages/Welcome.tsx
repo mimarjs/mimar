@@ -1,10 +1,13 @@
 import { Head, Link, usePage } from '@inertiajs/react'
-import type { SharedProps } from 'mimar/client'
+import type { SharedProps } from 'mimarjs/client'
 import { routes } from 'app/generated/routes'
 import { Logo } from 'app/resources/js/components/logo.tsx'
 
 const steps = [
-    { title: 'Read the guides', text: 'They come with the framework: npx mimar docs lists them, and node_modules/mimar/docs holds them.' },
+    {
+        title: 'Read the guides',
+        text: 'They come with the framework: npx mimar docs lists them, and node_modules/mimarjs/docs holds them.',
+    },
     { title: 'Add a page', text: 'A handler in app/http/handlers, a line in routes/web.ts, and a component in resources/js/pages.' },
     { title: 'Run the checks', text: 'npm run check type-checks and lints the application; npm test runs its tests.' },
 ]

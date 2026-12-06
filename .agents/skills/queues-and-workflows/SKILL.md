@@ -8,7 +8,7 @@ description: Moves work out of the request in a Mimar application with queued jo
 
 The guides: `queues.md`, `events.md`, `scheduling.md`, `cache.md` (locks included) and `redis.md` (`npx mimar docs --path`).
 
-**Durable workflows are not in this version.** `mimar/workflow` exports nothing: do not invent its API. Steps that must run one after another are a chain of jobs (`queue.chain([…])` in `queues.md`).
+**Durable workflows are not in this version.** `mimarjs/workflow` exports nothing: do not invent its API. Steps that must run one after another are a chain of jobs (`queue.chain([…])` in `queues.md`).
 
 ## Which one
 
@@ -25,8 +25,8 @@ The guides: `queues.md`, `events.md`, `scheduling.md`, `cache.md` (locks include
 `npx mimar make:job notify-author --name=comments.notify-author` writes `app/jobs/notify-author.ts`, where jobs are found:
 
 ```ts
-import { mail } from 'mimar/mail'
-import { defineJob } from 'mimar/queue'
+import { mail } from 'mimarjs/mail'
+import { defineJob } from 'mimarjs/queue'
 import { NewCommentMail } from 'app/mail/new-comment'
 import { Comment } from 'app/models/comment'
 
@@ -60,14 +60,14 @@ await NotifyAuthor.dispatch({ commentId: comment.id })
 
 ```ts
 // app/events/comment-added.ts
-import { defineEvent } from 'mimar/events'
+import { defineEvent } from 'mimarjs/events'
 
 export const CommentAdded = defineEvent<{ commentId: number }>('comments.added')
 ```
 
 ```ts
 // app/listeners/notify-author.ts
-import { listen } from 'mimar/events'
+import { listen } from 'mimarjs/events'
 import { CommentAdded } from 'app/events/comment-added'
 import { NotifyAuthor } from 'app/jobs/notify-author'
 
@@ -85,7 +85,7 @@ export const notifyAuthor = listen(CommentAdded, ({ commentId }) => NotifyAuthor
 The schedule is `app/console/schedule.ts`:
 
 ```ts
-import { defineSchedule } from 'mimar/schedule'
+import { defineSchedule } from 'mimarjs/schedule'
 import { pruneDrafts } from 'app/console/commands/prune-drafts'
 import { BuildSitemap } from 'app/jobs/build-sitemap'
 
@@ -112,7 +112,7 @@ export const schedule = defineSchedule((schedule) => {
 ## Cache and locks
 
 ```ts
-import { cache } from 'mimar/cache'
+import { cache } from 'mimarjs/cache'
 
 const stats = await cache.remember('stats:authors', '10 minutes', async () => {
     const rows = await authorStats() // a slow query
@@ -130,8 +130,8 @@ const stats = await cache.remember('stats:authors', '10 minutes', async () => {
 ## Testing
 
 ```ts
-import { mail } from 'mimar/mail'
-import { queue } from 'mimar/queue'
+import { mail } from 'mimarjs/mail'
+import { queue } from 'mimarjs/queue'
 import { NotifyAuthor } from 'app/jobs/notify-author'
 import { NewCommentMail } from 'app/mail/new-comment'
 import { test } from 'app/tests/setup'

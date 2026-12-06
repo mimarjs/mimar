@@ -16,10 +16,10 @@ The guides: `authentication.md`, `authorization.md`, `passwords.md`, `verificati
 
 ## Authentication
 
-- In a handler: `auth.user()` is the `User` or `null`, `auth.userOrFail()` the `User` (a guest gets the login page or 401), and `auth.check()` and `auth.id()` are also available, all from `mimar/auth`. `Register` in `bootstrap/app.ts` types them as this application's `User`.
+- In a handler: `auth.user()` is the `User` or `null`, `auth.userOrFail()` the `User` (a guest gets the login page or 401), and `auth.check()` and `auth.id()` are also available, all from `mimarjs/auth`. `Register` in `bootstrap/app.ts` types them as this application's `User`.
 - Protect routes with middleware on a group, never with a check inside a handler: `route.group({ middleware: [authenticate()] }, (route) => { … })`.
-- Passwords: `password: column.password()` on the model holds the hash. A `Password` (from `v.password()` or `new Password(text)`) is hashed when written. Check one with `hash.check(form.password, user.password)` from `mimar/hash`. Change one with `auth.updatePassword(user, form.password)`, which signs out other devices.
-- Limit attempts on sign-in, reset and verification routes: `.middleware(throttle({ perMinute: 6 }))` from `mimar/http`, or `rateLimit.hit(key, { perMinute: 5 })` for a key of your own (as `auth/login.ts` does per email and IP).
+- Passwords: `password: column.password()` on the model holds the hash. A `Password` (from `v.password()` or `new Password(text)`) is hashed when written. Check one with `hash.check(form.password, user.password)` from `mimarjs/hash`. Change one with `auth.updatePassword(user, form.password)`, which signs out other devices.
+- Limit attempts on sign-in, reset and verification routes: `.middleware(throttle({ perMinute: 6 }))` from `mimarjs/http`, or `rateLimit.hit(key, { perMinute: 5 })` for a key of your own (as `auth/login.ts` does per email and IP).
 - One session guard and one `User` model. A role is a column on `users`, checked in policies.
 
 ## Authorization: policies
@@ -34,7 +34,7 @@ The guides: `authentication.md`, `authorization.md`, `passwords.md`, `verificati
 - Inputs authorize too: `input({ … }).authorize(() => can(PostPolicy.create))`.
 
 ```ts
-import { definePolicy, deny, denyAsNotFound } from 'mimar/auth'
+import { definePolicy, deny, denyAsNotFound } from 'mimarjs/auth'
 import type { Post } from 'app/models/post'
 import type { User } from 'app/models/user'
 
@@ -55,9 +55,9 @@ A refusal that depends on the record's state (publishing a published post, archi
 In a handler:
 
 ```ts
-import { authorize } from 'mimar/auth'
-import type { HttpRequest } from 'mimar/http'
-import { inertia } from 'mimar/inertia'
+import { authorize } from 'mimarjs/auth'
+import type { HttpRequest } from 'mimarjs/http'
+import { inertia } from 'mimarjs/inertia'
 import { Post } from 'app/models/post'
 import { PostPolicy } from 'app/policies/post-policy'
 

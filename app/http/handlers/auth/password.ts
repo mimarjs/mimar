@@ -1,8 +1,8 @@
-import { passwords } from 'mimar/auth'
-import { back, type HttpRequest } from 'mimar/http'
-import { inertia } from 'mimar/inertia'
-import { redirectRoute } from 'mimar/routing'
-import { anyone, input, v } from 'mimar/validation'
+import { passwords } from 'mimarjs/auth'
+import { back, type HttpRequest } from 'mimarjs/http'
+import { inertia } from 'mimarjs/inertia'
+import { redirectRoute } from 'mimarjs/routing'
+import { anyone, input, v } from 'mimarjs/validation'
 import { email } from 'app/http/inputs/email'
 import * as login from './login.ts'
 

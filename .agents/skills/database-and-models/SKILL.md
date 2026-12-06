@@ -19,7 +19,7 @@ The guides are the reference (`npx mimar docs --path`): `models.md`, `relationsh
 - A model that appears in URLs by another column sets `static override routeKey = 'slug'`.
 
 ```ts
-import { belongsTo, column, Model } from 'mimar/model'
+import { belongsTo, column, Model } from 'mimarjs/model'
 import { User } from 'app/models/user'
 
 export class Post extends Model('posts', {
@@ -52,7 +52,7 @@ export class Post extends Model('posts', {
 - Model queries take property names and check value types: `where('votes', '>', 100)`, `whereNull('publishedAt')`, `whereIn('id', ids)`, `latest()`, `orderBy('title')`, `orderByDesc('votes')`, `limit(10)`.
 - A reused condition is a scope, a plain function of the query: `export const published = (query: Query<typeof Post>) => query.whereNotNull('publishedAt')`, applied with `Post.query().scope(published)`.
 - Updating and deleting many rows through a query needs a where clause: `Post.query().where('userId', id).delete()`.
-- Raw SQL goes through the `sql` tag from `mimar/db`, which binds values. Never put user input into SQL text.
+- Raw SQL goes through the `sql` tag from `mimarjs/db`, which binds values. Never put user input into SQL text.
 
 ## Migrations
 
@@ -62,7 +62,7 @@ export class Post extends Model('posts', {
 - After a change, `npx mimar model:check` compares every model with its table.
 
 ```ts
-import { defineMigration, schema } from 'mimar/schema'
+import { defineMigration, schema } from 'mimarjs/schema'
 
 export default defineMigration(async () => {
     await schema.create('posts', (table) => {
@@ -84,7 +84,7 @@ To change a table: `schema.alter('posts', (table) => { table.string('slug').null
 A factory per model, in `database/factories/<model>.ts`, exported by name. The definition leaves out `belongsTo` keys: the parent comes from `for()`, or from the parent's factory.
 
 ```ts
-import { defineFactory } from 'mimar/factory'
+import { defineFactory } from 'mimarjs/factory'
 import { Post } from 'app/models/post'
 
 export const posts = defineFactory(Post, (fake) => ({
