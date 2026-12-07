@@ -30,6 +30,18 @@ their tests.
 
 The guides for the installed version of the framework are in `node_modules/mimarjs/docs`; `npx mimar docs` lists them.
 
+## Deploying
+
+The `Dockerfile` builds one image for every process, and `compose.yaml` runs it as the server, a queue worker and the
+scheduler, with PostgreSQL:
+
+```sh
+docker compose run --rm web node main.ts migrate --force
+docker compose up
+```
+
+`npx mimar docs deployment` covers the release steps, a server without containers, and hardening.
+
 ## License
 
 MIT

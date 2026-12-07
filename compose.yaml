@@ -1,0 +1,50 @@
+# The application in containers: the web server, a queue worker, the scheduler and PostgreSQL, all from the image the
+# Dockerfile builds. Run the migrations first, then start everything:
+#
+#     docker compose run --rm web node main.ts migrate --force
+#     docker compose up
+#
+# APP_KEY comes from your shell or from .env beside this file.
+x-app: &app
+    build: .
+    environment:
+        APP_KEY: "${APP_KEY:?Set APP_KEY in your shell or .env, for example from npx mimar key:generate --show}"
+        APP_URL: http://localhost:8000
+        DATABASE_URL: postgres://mimar:secret@postgres:5432/mimar
+    volumes:
+        - storage:/app/storage
+    depends_on:
+        postgres:
+            condition: service_healthy
+
+services:
+    web:
+        <<: *app
+        ports:
+            - "8000:8000"
+        healthcheck:
+            test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/up').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+            interval: 10s
+        stop_grace_period: 30s
+    worker:
+        <<: *app
+        command: ["node", "main.ts", "queue:work"]
+        stop_grace_period: 30s
+    scheduler:
+        <<: *app
+        command: ["node", "main.ts", "schedule:work"]
+    postgres:
+        image: postgres:18
+        environment:
+            POSTGRES_DB: mimar
+            POSTGRES_USER: mimar
+            POSTGRES_PASSWORD: secret
+        volumes:
+            - postgres:/var/lib/postgresql
+        healthcheck:
+            test: ["CMD", "pg_isready", "-U", "mimar"]
+            interval: 5s
+
+volumes:
+    storage:
+    postgres:
