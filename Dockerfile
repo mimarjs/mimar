@@ -1,6 +1,5 @@
 # One image runs every process of the application: the web server (the default command), queue workers
-# (`node main.ts queue:work`) and the scheduler (`node main.ts schedule:work`). It installs with npm; an application made
-# with another package manager copies its own lockfile and runs its own install and build commands instead.
+# (`node main.ts queue:work`) and the scheduler (`node main.ts schedule:work`). Its dependencies are installed with npm.
 
 # Build the frontend with every dependency.
 FROM node:26-slim AS build
