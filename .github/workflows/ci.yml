@@ -87,3 +87,56 @@ jobs:
               working-directory: app
             - run: npm audit --audit-level=moderate
               working-directory: app
+
+    # The Dockerfile builds an image that serves: the job builds it with the framework packed from the same branch as
+    # above, starts it with nothing but a key and a URL, and waits for the health route to answer.
+    image:
+        name: Docker image
+        needs: refs
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  path: app
+            - uses: actions/checkout@v5
+              with:
+                  repository: mimarjs/framework
+                  ref: ${{ needs.refs.outputs.framework }}
+                  path: framework
+            - uses: pnpm/action-setup@v4
+              with:
+                  package_json_file: framework/package.json
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: "26.x"
+                  check-latest: true
+            - name: Pack the framework into the application
+              run: |
+                  cd framework
+                  pnpm install --frozen-lockfile
+                  pnpm build
+                  pnpm pack --pack-destination ../app
+                  cd ../app
+                  mv mimarjs-*.tgz mimarjs.tgz
+                  npm pkg set dependencies.mimarjs=file:mimarjs.tgz
+                  npm install --package-lock-only --no-fund
+            # Each npm ci in the image installs the packed framework, so it is copied in beside each package-lock.json.
+            - name: Build the image
+              working-directory: app
+              run: |
+                  sed 's#^COPY package.json package-lock.json ./$#&\nCOPY mimarjs.tgz ./#' Dockerfile > Dockerfile.ci
+                  test "$(grep -c '^COPY mimarjs.tgz ./$' Dockerfile.ci)" = 2
+                  docker build --file Dockerfile.ci --tag app .
+            - name: The image answers /up
+              run: |
+                  key=$(docker run --rm app node main.ts key:generate --show)
+                  docker run --detach --name app --publish 8000:8000 --env "APP_KEY=$key" --env APP_URL=http://127.0.0.1:8000 app
+                  for attempt in $(seq 1 30); do
+                      if curl --fail --silent --show-error http://127.0.0.1:8000/up; then
+                          docker stop app
+                          exit 0
+                      fi
+                      sleep 1
+                  done
+                  docker logs app
+                  exit 1
