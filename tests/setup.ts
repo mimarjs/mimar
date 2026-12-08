@@ -16,6 +16,8 @@ export const test = defineTests(app, {
     refreshDatabase: true,
     // Pages render without a Vite build: vite() writes no tags.
     withoutVite: true,
+    // A request to another service that no http.fake() route answers fails the test, so no test reaches the network.
+    preventStrayRequests: true,
 
     // Bindings that every test replaces. One test replaces one for itself with app.swap(Key, fake).
     register(_app) {
