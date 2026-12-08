@@ -20,7 +20,7 @@ Start with `documentation.md`, the index, or open the guide you need:
 | Topic                                      | Guide                                                                      |
 | ------------------------------------------ | -------------------------------------------------------------------------- |
 | Layout, setup, configuration               | `structure.md`, `lifecycle.md`, `configuration.md`                         |
-| The container, providers                   | `container.md`, `providers.md`                                             |
+| The container, providers, packages         | `container.md`, `providers.md`, `packages.md`                              |
 | Routing, requests, responses, middleware   | `routing.md`, `requests.md`, `responses.md`, `middleware.md`               |
 | Validation, uploads, errors                | `validation.md`, `uploads.md`, `errors.md`                                 |
 | Session, CSRF, rate limiting               | `session.md`, `csrf.md`, `rate-limiting.md`                                |
@@ -171,6 +171,7 @@ The handler calls `await publish(post)`. Do not wrap the function in a class.
 - Bind a service in `app/providers/app-service-provider.ts` (`register(app) { app.singleton(Billing, () => new Billing(…)) }`) and read it with `resolve(Billing)` from `mimarjs`. Tests replace it with `app.swap(Billing, fake)`. See `container.md`, `providers.md`.
 - Settings come from `.env` through `config/` files: `export const services = defineConfig((env) => ({ stripe: { key: env.required('STRIPE_KEY') } }))`, read with `config(services).stripe.key`. Never read `process.env` in application code. The framework's own settings are environment variables listed in `configuration.md`. Add new variables to `.env.example`.
 - `bootstrap/app.ts` wires the application: users (`withAuth`), route files (`withRouting`), middleware (`withMiddleware`) and providers (`withProviders`).
+- A package is installed with `npm install`, then its provider is listed in `withProviders` before `AppServiceProvider`, which stays last so the application's bindings and commands win. Its settings are changed through its environment variables or its options (`billing({ … })`), never by editing `node_modules`. If it has pages, its install command (`npx mimar billing:install`) copies them into `resources/js/pages/`. See `packages.md`.
 
 ## 5. Idioms
 
