@@ -47,10 +47,10 @@ Mimar follows Laravel's design, but it is new, so **do not guess its API from La
 
 Load the skill under `.agents/skills/` for the area you work on:
 
-- `writing-mimar-apps`: finding the guides, where things go, resource handlers, actions, the container, configuration.
+- `writing-mimar-apps`: finding the guides, where things go, resource handlers, actions, the container, configuration, mail, notifications, files, calls to other services, feature flags.
 - `database-and-models`: models, columns, relationships, queries, migrations, factories.
 - `validation-and-input`: inputs, rules, authorization of input, query strings, uploads.
 - `auth-and-authorization`: sessions, protected routes, policies, API tokens (`install:api`).
-- `queues-and-workflows`: jobs and workers, events and listeners, scheduled tasks, the cache and locks.
+- `queues-and-workflows`: jobs and workers, events and listeners, scheduled tasks, durable workflows, the cache and locks.
 - `testing-mimar-apps`: feature tests, factories, fakes, the checklist for each endpoint.
 - `inertia-frontend`: pages, `PageProps<typeof handler>`, `<Form>`, shared props, links.

@@ -1,14 +1,12 @@
 ---
 
 name: queues-and-workflows
-description: Moves work out of the request in a Mimar application with queued jobs, events and listeners, scheduled tasks, the cache and locks. Use when work is slow or calls another service, must be retried, must run at set times, reacts to something that happened, or when a slow read should be cached.
+description: Moves work out of the request in a Mimar application with queued jobs, events and listeners, scheduled tasks, durable workflows, the cache and locks. Use when work is slow or calls another service, must be retried, must run at set times, reacts to something that happened, takes several steps over minutes or days, or when a slow read should be cached.
 ---
 
-# Queues, events, the schedule and the cache
+# Queues, events, the schedule, workflows and the cache
 
-The guides: `queues.md`, `events.md`, `scheduling.md`, `cache.md` (locks included) and `redis.md` (`npx mimar docs --path`).
-
-**Durable workflows are not in this version.** `mimarjs/workflow` exports nothing: do not invent its API. Steps that must run one after another are a chain of jobs (`queue.chain([…])` in `queues.md`).
+The guides: `queues.md`, `events.md`, `scheduling.md`, `workflows.md`, `cache.md` (locks included) and `redis.md` (`npx mimar docs --path`).
 
 ## Which one
 
@@ -17,6 +15,7 @@ The guides: `queues.md`, `events.md`, `scheduling.md`, `cache.md` (locks include
 | Slow, or calls another service: mail, a webhook, a file to build  | A job, dispatched from the handler or action         |
 | Several parts of the application react to one thing that happened | An event, with one listener per reaction             |
 | At set times: nightly, hourly, on weekday mornings                | A task in `app/console/schedule.ts`                  |
+| A process of steps over hours or days, each done once             | A workflow in `app/workflows/`                       |
 | A slow read that many requests repeat                             | `cache.remember()`, cleared when the data changes    |
 | One process at a time                                             | `cache.lock()`, or `withoutOverlapping()` for a task |
 
@@ -109,6 +108,51 @@ export const schedule = defineSchedule((schedule) => {
 - Work that takes long belongs on a queue: schedule a job rather than doing it in the task.
 - On a server, cron runs `npx mimar schedule:run` every minute. While developing, `npx mimar schedule:work` runs it; `npm run dev` does not. `npx mimar schedule:list` shows when each task runs next, and `schedule:test <name>` runs one now.
 
+## Workflows
+
+A workflow is a process of several steps that may take days: charge, wait for the payment to settle, ship, mail. It runs on the queue workers and saves each step's result, so a deploy, a crash or a failing service never makes it do a step twice. `npx mimar make:workflow onboard-user --name=users.onboard` writes `app/workflows/onboard-user.ts`:
+
+```ts
+import { mail } from 'mimarjs/mail'
+import { defineWorkflow } from 'mimarjs/workflow'
+import { TipsMail } from 'app/mail/tips'
+import { WelcomeMail } from 'app/mail/welcome'
+import { User } from 'app/models/user'
+
+export const OnboardUser = defineWorkflow('users.onboard', async (run, input: { userId: number }) => {
+    await run.step('send the welcome mail', async () => {
+        const user = await User.findOrFail(input.userId)
+        await mail.to(user).send(WelcomeMail.with({ name: user.name }))
+    })
+    await run.sleep('3 days')
+    await run.step('send the tips', async () => {
+        const user = await User.findOrFail(input.userId)
+        await mail.to(user).send(TipsMail.with({ name: user.name }))
+    })
+})
+```
+
+```ts
+await OnboardUser.start({ userId: user.id })
+```
+
+- **The function runs again from the top on every advance**, and each `run.step()` that has a saved result returns it without running. So everything with a side effect or a changing answer goes in a step: queries, mail, jobs, HTTP calls, files, `now()`, random values. Code outside steps decides only from the input and what `run.*` returns; the framework refuses I/O there, and tests replay each advance to catch the rest.
+- Step names are unique within a run, and the workflow's name is stored with every run: keep both when you edit a workflow that has runs in flight (`workflows.md` has a table of safe changes).
+- `run.sleep('3 days')` waits without holding a worker. `run.waitFor(token, { timeout: '7 days' })` waits for a value that a handler gives with `workflow.resume(token, value)`, such as a manager's approval; a token comes from `defineToken<{ approved: boolean }>('expenses.decided')`, made per record (`expenseDecided(expense.id)`). The input and every step's result are plain data, as a job's payload.
+- Setting up the first workflow: a migration that calls `await workflow.createTables()` (`workflow` from `mimarjs/workflow`), a queue connection that is not `sync` (see Jobs above), and these two tasks in `app/console/schedule.ts`, which move on runs a crashed worker left behind and delete old ones:
+
+```ts
+import { defineSchedule } from 'mimarjs/schedule'
+import { workflowPrune, workflowRecover } from 'mimarjs/workflow'
+
+export const schedule = defineSchedule((schedule) => {
+    schedule.command(workflowRecover).everyFiveMinutes()
+    schedule.command(workflowPrune, { args: ['--hours=72'] }).daily()
+})
+```
+
+- `npx mimar workflow:list`, `workflow:show <id>`, `workflow:retry <id>` and `workflow:cancel <id>` inspect and steer runs.
+
 ## Cache and locks
 
 ```ts
@@ -155,4 +199,5 @@ test('a worker sends the mail', { env: { QUEUE_CONNECTION: 'database' } }, async
 - `events.fake()` catches events the same way: `fired.assertDispatched(CommentAdded, (payload) => …)`.
 - With `QUEUE_CONNECTION: 'database'` in the test's environment, jobs wait in the `jobs` table and `await app.work({ stopWhenEmpty: true })` runs them.
 - `await app.runSchedule('2026-06-01T03:00:00Z')` runs the tasks due at that instant and gives their names.
+- `const run = await app.runWorkflow(OnboardUser, { userId: user.id })` runs a workflow in the test until it ends or waits; `app.travel('3 days')` then `await run.advance()` moves it on, and `run.assertCompleted()`, `assertSleeping()`, `assertWaitingFor(token)`, `assertStepRan('send the tips')` check it. `workflow.fake()` records starts instead: `started.assertStarted(OnboardUser, (input) => input.userId === user.id)`.
 - Each test has its own `memory` cache. `app.travel('11 minutes')` makes an entry expire.

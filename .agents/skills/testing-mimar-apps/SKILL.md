@@ -99,7 +99,9 @@ test('a user writes a post', async (app) => {
 ## Fakes and time
 
 - Mail: `const sent = mail.fake()` (from `mimarjs/mail`) before the request, then `sent.assertSentTimes(VerifyEmailMail, 1)` or `sent.assertNothingSent()`. Keep the handle in a variable.
+- Other services: `tests/setup.ts` sets `preventStrayRequests: true`, so a request that no fake answers fails the test. `const rates = http.fake({ 'rates.example.com/*': http.response({ rates: {} }) })` (from `mimarjs/http-client`), then `rates.assertSent((request) => request.url.includes('base=EUR'))`.
+- Notifications, files and feature flags: `notify.fake()` with `sent.assertSentTo(user, InvoicePaid)`; `const disk = storage.fake('public')` with `disk.assertExists(path)`, uploading `fakeFile.image('me.png', 200, 200)` from `mimarjs/testing`; `feature.fake({ 'new-dashboard': true })`.
 - A service of your own: `const billing = app.swap(Billing, new FakeBilling())` in the test, or `register(app)` in `tests/setup.ts` for every test.
 - Time: `app.freezeTime(Temporal.Instant.from('2026-06-01T12:00:00Z'))`, `app.travel('25 hours')`, `app.travelTo(instant)`. Never sleep.
 - Commands: `(await app.command('app:send-digest')).assertSuccessful()`.
-- Jobs, events and scheduled tasks: `queue.fake()`, `events.fake()`, `app.work()` and `app.runSchedule()`, in the `queues-and-workflows` skill.
+- Jobs, events, scheduled tasks and workflows: `queue.fake()`, `events.fake()`, `app.work()`, `app.runSchedule()`, `app.runWorkflow()` and `workflow.fake()`, in the `queues-and-workflows` skill.
