@@ -18,7 +18,8 @@ Mimar follows Laravel's design, but it is new, so **do not guess its API from La
 | Middleware               | `app/http/middleware/`                                                               | `make:middleware`                      |
 | Multi-step domain work   | `app/actions/<domain>.ts`, plain async functions                                     |                                        |
 | Services, startup checks | `app/providers/app-service-provider.ts`                                              |                                        |
-| Your own settings        | `config/<name>.ts` with `defineConfig`                                               |                                        |
+| Framework settings       | `.env`; what a variable cannot express in `config/<section>.ts`                      | `config:publish <section>`             |
+| Your own settings        | `config/services.ts`, or `config/<name>.ts`, with `defineConfig`                     |                                        |
 | Pages                    | `resources/js/pages/<Resource>/<Page>.tsx`                                           |                                        |
 | Components, layouts      | `resources/js/components/`, `resources/js/layouts/`                                  |                                        |
 | Tests                    | `tests/feature/<resource>.test.ts`, setup in `tests/setup.ts`                        | `make:test posts`                      |
@@ -28,6 +29,7 @@ Mimar follows Laravel's design, but it is new, so **do not guess its API from La
 - `npm run check` writes the route types (`.mimar/routes.ts`), type-checks the server and the pages, and lints with Biome. `npx biome check --write .` fixes formatting.
 - `npm test` runs every test; `npx mimar test tests/feature/posts.test.ts` or `--filter="drafts"` runs some.
 - After adding a migration, run `npx mimar migrate`. Tests migrate their own database.
+- `npx mimar config:show database` prints a configuration section's values and the variable each comes from.
 - A task is done when `npm run check` and `npm test` both pass.
 
 ## Conventions
@@ -37,7 +39,7 @@ Mimar follows Laravel's design, but it is new, so **do not guess its API from La
 - Handlers stay thin: validate, authorize, do the work (a model call, or an action function), return a response.
 - Every input says who may send it: `.authorize(anyone)`, `.authorize(authenticated)`, or `.authorize(() => can(PostPolicy.create))`. A handler that loads a record calls `authorize(PostPolicy.update, post)` before it validates.
 - Services are bound in a provider and read with `resolve(Key)`.
-- Never read `process.env`: put settings in `config/`.
+- Never read `process.env`: framework settings come from `.env`, your own from a section in `config/`.
 - Never use `Date`: use `now()`, `today()` and `Temporal`, so that tests control the clock.
 - Import the application's files as `app/…` without `.ts` (`app/models/post`). Pages and components are imported with their `.tsx` (`app/resources/js/components/button.tsx`). Pages import server code with `import type` only.
 - Links come from handlers, never from written paths: `route(posts.show, { post })` or `redirectRoute(…)` on the server; `routes.posts.show({ post: post.id })` from `app/generated/routes` in pages.

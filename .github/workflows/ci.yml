@@ -81,6 +81,15 @@ jobs:
             - name: The generated routes are up to date
               run: npx mimar types --check
               working-directory: app
+            # The files in config/ are the ones config:publish writes, so a section's new setting or default reaches
+            # them: publish every section over them and compare. The sections the starter leaves out are written as
+            # new, untracked files, which git diff ignores and git clean removes.
+            - name: The config files are what config:publish writes
+              run: |
+                  npx mimar config:publish --all --force
+                  git diff --exit-code -- config
+                  git clean --force --quiet -- config
+              working-directory: app
             - run: npm test
               working-directory: app
             - run: npm run build
