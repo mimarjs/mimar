@@ -42,7 +42,7 @@ Start with `documentation.md`, the index, or open the guide you need:
 
 Jobs, events, scheduled tasks, durable workflows and the cache have their own skill: `queues-and-workflows`. Mail, notifications, files, calls to other services and feature flags are in section 6 below.
 
-**When no guide covers something, Mimar does not have it yet** (social login, for example). Do not invent an API for it: write the code in the application, or tell the user which part of the framework is missing.
+**When no guide covers something, Mimar does not have it yet.** Do not invent an API for it: write the code in the application, or tell the user which part of the framework is missing.
 
 ## 2. Code style and files
 
@@ -68,7 +68,7 @@ Jobs, events, scheduled tasks, durable workflows and the cache have their own sk
 | Notifications                  | `app/notifications/<name>.ts`, found at startup                                                                              |
 | Feature flags                  | `app/features/<name>.ts`, found at startup                                                                                   |
 | Jobs, events, workflows        | `app/jobs/`, `app/events/`, `app/listeners/`, `app/workflows/`: see the `queues-and-workflows` skill                         |
-| Settings                       | `config/<name>.ts`                                                                                                           |
+| Settings                       | `.env`; `config/<section>.ts` changes a framework section, a `defineConfig` section of your own holds yours                  |
 | Migrations, factories, seeders | `database/migrations/`, `database/factories/`, `database/seeders/`                                                           |
 
 ## 3. Resource handlers
@@ -169,7 +169,8 @@ The handler calls `await publish(post)`. Do not wrap the function in a class.
 ## 4. The container, providers and settings
 
 - Bind a service in `app/providers/app-service-provider.ts` (`register(app) { app.singleton(Billing, () => new Billing(…)) }`) and read it with `resolve(Billing)` from `mimarjs`. Tests replace it with `app.swap(Billing, fake)`. See `container.md`, `providers.md`.
-- Settings come from `.env` through `config/` files: `export const services = defineConfig((env) => ({ stripe: { key: env.required('STRIPE_KEY') } }))`, read with `config(services).stripe.key`. Never read `process.env` in application code. The framework's own settings are environment variables listed in `configuration.md`. Add new variables to `.env.example`.
+- Settings come from `.env`. Every framework setting has a variable and a default (`configuration.md` lists them). `config/` has a file for each of Laravel's sections (`app.ts`, `database.ts`, `mail.ts`, `queue.ts`, …): it lists the section's settings, variables and defaults, and changes nothing until its function is edited. Change a setting there only when a variable cannot express it (a second database connection, another mailer). `npx mimar config:publish <section>` writes the file of a section the application does not have yet (`hash`, `redis`, `server`, …), and `npx mimar config:show <section>` prints the values in use.
+- Your own settings are a section of your own: `export const services = defineConfig((env) => ({ stripe: { key: env.required('STRIPE_KEY') } }))` in `config/services.ts`, read with `config(services).stripe.key`. Never read `process.env` in application code. Add new variables to `.env.example`.
 - `bootstrap/app.ts` wires the application: users (`withAuth`), route files (`withRouting`), middleware (`withMiddleware`) and providers (`withProviders`).
 - A package is installed with `npm install`, then its provider is listed in `withProviders` before `AppServiceProvider`, which stays last so the application's bindings and commands win. Its settings are changed through its environment variables or its options (`billing({ … })`), never by editing `node_modules`. If it has pages, its install command (`npx mimar billing:install`) copies them into `resources/js/pages/`. See `packages.md`.
 
