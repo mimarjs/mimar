@@ -18,7 +18,7 @@ Mimar follows Laravel's design, but it is new, so **do not guess its API from La
 | Middleware               | `app/http/middleware/`                                                               | `make:middleware`                      |
 | Multi-step domain work   | `app/actions/<domain>.ts`, plain async functions                                     |                                        |
 | Services, startup checks | `app/providers/app-service-provider.ts`                                              |                                        |
-| Framework settings       | `.env`; what a variable cannot express in `config/<section>.ts`                      | `config:publish <section>`             |
+| Framework settings       | `.env`; defaults, and what a variable cannot hold, in `config/<section>.ts`          | `config:publish <section>`             |
 | Your own settings        | `config/services.ts`, or `config/<name>.ts`, with `defineConfig`                     |                                        |
 | Pages                    | `resources/js/pages/<Resource>/<Page>.tsx`                                           |                                        |
 | Components, layouts      | `resources/js/components/`, `resources/js/layouts/`                                  |                                        |

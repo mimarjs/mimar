@@ -1,24 +1,24 @@
 import { defineConfig } from 'mimarjs'
 
-// The application's name, environment, key, URL, time zone and locale. Each setting is read from the variable beside
-// it. When the variable is not set, the framework's default applies, so a new default in a later Mimar reaches this
-// application too. This file changes nothing until you edit the function below: set a value there in code, or add
-// what no variable can express.
+// The application's name, environment, key, URL, time zone and locale.
 //
+// Each setting is read from the environment variable it names, with its default after it. Change a default here, or
+// set a value in code, such as one no variable can hold; a setting this file leaves out keeps the framework's value.
 // `npx mimar config:show app` prints the values in use, and `npx mimar docs configuration` is the guide.
-//
-// Setting       Variable           Default
-// ------------  -----------------  -------
-// name          APP_NAME           Mimar
-// environment   APP_ENV            production
-// key           APP_KEY            unset: `npx mimar key:generate` writes one
-// previousKeys  APP_PREVIOUS_KEYS  none
-// debug         APP_DEBUG          false (refused in production unless APP_DEBUG_FORCE=true)
-// url           APP_URL            http://localhost:8000
-// assetUrl      ASSET_URL          unset
-// timeZone      APP_TIMEZONE       UTC
-// locale        APP_LOCALE         en
 export default defineConfig('app', (app, env) => {
-    // A default of this application's own, which APP_TIMEZONE still overrides:
-    // app.timeZone = env.string('APP_TIMEZONE', 'Europe/Paris')
+    app.name = env.string('APP_NAME', 'Mimar')
+    app.environment = env.string('APP_ENV', 'production')
+
+    // The key that encrypts and signs, which `npx mimar key:generate` writes into .env. Previous keys still decrypt
+    // and verify what they encrypted and signed, so a key can be rotated.
+    app.key = env.string('APP_KEY', '')
+    app.previousKeys = [...env.list('APP_PREVIOUS_KEYS')]
+
+    // Error pages show the stack trace. APP_DEBUG=true is refused in production unless APP_DEBUG_FORCE=true.
+    app.debug = env.boolean('APP_DEBUG', false)
+
+    app.url = env.string('APP_URL', 'http://localhost:8000')
+    app.assetUrl = env.string('ASSET_URL') ?? null
+    app.timeZone = env.string('APP_TIMEZONE', 'UTC')
+    app.locale = env.string('APP_LOCALE', 'en')
 })

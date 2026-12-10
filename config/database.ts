@@ -1,27 +1,30 @@
 import { defineConfig } from 'mimarjs'
 
-// The database connections, and the one used when none is named. Each setting is read from the variable beside it.
-// When the variable is not set, the framework's default applies, so a new default in a later Mimar reaches this
-// application too. This file changes nothing until you edit the function below: set a value there in code, or add
-// what no variable can express.
+// The database connections, and the one used when none is named.
 //
+// Each setting is read from the environment variable it names, with its default after it. Change a default here, or
+// set a value in code, such as one no variable can hold; a setting this file leaves out keeps the framework's value.
 // `npx mimar config:show database` prints the values in use, and `npx mimar docs database` is the guide.
-//
-// Setting                               Variable              Default
-// ------------------------------------  --------------------  -------
-// default                               —                     default
-// connections.default.driver            DB_CONNECTION         sqlite, or DATABASE_URL's scheme
-// connections.default.url               DATABASE_URL          unset
-// connections.default.host              DB_HOST               unset: the driver's
-// connections.default.port              DB_PORT               unset: the driver's
-// connections.default.database          DB_DATABASE           unset: the driver's
-// connections.default.username          DB_USERNAME           unset: the driver's
-// connections.default.password          DB_PASSWORD           unset
-// connections.default.poolMax           DB_POOL_MAX           10
-// connections.default.poolTimeout       DB_POOL_TIMEOUT       10 seconds
-// connections.default.statementTimeout  DB_STATEMENT_TIMEOUT  30 seconds
-// connections.default.ssl               DB_SSL                prefer for a remote host, disable for this machine
 export default defineConfig('database', (database, env) => {
+    database.default = 'default'
+
+    // DATABASE_URL can name the driver, host, database and user at once. The driver is its scheme when DB_CONNECTION
+    // is not set, and a host, port, database or user left unset is the driver's default. SSL left unset is prefer for
+    // a remote host, and disable for this machine.
+    database.connections.default = {
+        driver: env.string('DB_CONNECTION', 'sqlite'),
+        url: env.string('DATABASE_URL'),
+        host: env.string('DB_HOST'),
+        port: env.number('DB_PORT'),
+        database: env.string('DB_DATABASE'),
+        username: env.string('DB_USERNAME'),
+        password: env.string('DB_PASSWORD'),
+        poolMax: env.number('DB_POOL_MAX', 10),
+        poolTimeout: env.duration('DB_POOL_TIMEOUT', '10s'),
+        statementTimeout: env.duration('DB_STATEMENT_TIMEOUT', '30s'),
+        ssl: env.has('DB_SSL') ? env.enum('DB_SSL', ['prefer', 'require', 'verify-full', 'disable'], 'prefer') : undefined,
+    }
+
     // A second connection, used with db.connection('analytics'):
     // database.connections.analytics = { url: env.required('ANALYTICS_DATABASE_URL') }
 })

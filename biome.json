@@ -55,17 +55,5 @@
             }
         }
     },
-    "overrides": [
-        {
-            "includes": ["config/**"],
-            "linter": {
-                "rules": {
-                    "correctness": {
-                        "noUnusedFunctionParameters": "off"
-                    }
-                }
-            }
-        }
-    ],
     "plugins": ["./.biome/browser-imports.grit"]
 }
