@@ -1,8 +1,12 @@
 # Mimar application
 
 The application `npx create-mimar@latest` makes: a [Mimar](https://github.com/mimarjs/framework) server with React pages
-through Inertia, sign-up and sign-in, password reset, email verification, and account settings. Everything here is
-yours to change.
+through Inertia, Tailwind CSS and server-side rendering, a welcome page and an error page. Everything here is yours to
+change.
+
+For sign-up and sign-in, password reset, email verification and account settings from the start, use the React starter
+kit, [mimarjs/react-starter-kit](https://github.com/mimarjs/react-starter-kit):
+`npx create-mimar@latest my-app --starter react`.
 
 ## Starting
 

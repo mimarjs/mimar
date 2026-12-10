@@ -10,16 +10,19 @@ The guides: `authentication.md`, `authorization.md`, `passwords.md`, `verificati
 
 ## What this application already has
 
-- `bootstrap/app.ts` signs users in with a session (`auth.session(User)`) and names the auth pages (`auth.pages({ login, home, verificationNotice })`), which is where `authenticate()`, `guest()` and `verified()` send people.
-- Registration, sign-in and sign-out, password reset and email verification are in `app/http/handlers/auth/`, with their pages in `resources/js/pages/Auth/` and tests in `tests/feature/auth/`. Profile, password and account deletion are in `app/http/handlers/settings/`. Change these files rather than writing a second flow.
-- `routes/web.ts` has three groups: `guest()` for signing up and in; `authenticate()` for any signed-in user (settings, verification); and inside it `verified()` for the rest of the application. Put new pages for signed-in users in the `verified()` group unless an unverified user must reach them.
+- `bootstrap/app.ts` signs users in with a session (`auth.session(User)`). It names no auth pages yet, so `authenticate()` answers 401, `guest()` redirects to `/`, and `verified()` answers 403.
+- The `users` table (`email_verified_at`, `password`, `remember_token`) and its sessions table, the `User` model with `hasVerifiedEmail()`, and the `users` and `unverified` factories.
+- No sign-in pages: no registration, sign-in, password reset, email verification or settings. When a task needs them, there are two ways:
+    - Write them as `authentication.md`, `passwords.md` and `verification.md` show: handlers in `app/http/handlers/auth/`, pages in `resources/js/pages/Auth/`, tests in `tests/feature/auth/`, and `auth.pages({ login, home, verificationNotice })` in `bootstrap/app.ts` so the middleware sends people to them.
+    - Or copy them from the React starter kit (`mimarjs/react-starter-kit` on GitHub, or a new application made with `npx create-mimar@latest my-app --starter react`). It is this application plus those pages, so its handlers, pages, layouts, components, tests and `bootstrap/app.ts` fit here as they are.
+- Once there are sign-in pages, group the routes in `routes/web.ts`: `guest()` for signing up and in, `authenticate()` for any signed-in user, and inside it `verified()` for pages that need a verified address.
 
 ## Authentication
 
 - In a handler: `auth.user()` is the `User` or `null`, `auth.userOrFail()` the `User` (a guest gets the login page or 401), and `auth.check()` and `auth.id()` are also available, all from `mimarjs/auth`. `Register` in `bootstrap/app.ts` types them as this application's `User`.
 - Protect routes with middleware on a group, never with a check inside a handler: `route.group({ middleware: [authenticate()] }, (route) => { … })`.
 - Passwords: `password: column.password()` on the model holds the hash. A `Password` (from `v.password()` or `new Password(text)`) is hashed when written. Check one with `hash.check(form.password, user.password)` from `mimarjs/hash`. Change one with `auth.updatePassword(user, form.password)`, which signs out other devices.
-- Limit attempts on sign-in, reset and verification routes: `.middleware(throttle({ perMinute: 6 }))` from `mimarjs/http`, or `rateLimit.hit(key, { perMinute: 5 })` for a key of your own (as `auth/login.ts` does per email and IP).
+- Limit attempts on sign-in, reset and verification routes: `.middleware(throttle({ perMinute: 6 }))` from `mimarjs/http`, or `rateLimit.hit(key, { perMinute: 5 })` for a key of your own (per email and IP for a sign-in form, as Laravel's `LoginRequest` does).
 - One session guard and one `User` model. A role is a column on `users`, checked in policies.
 
 ## Authorization: policies
