@@ -12,14 +12,14 @@ The guides: `testing.md` (requests, assertions, time), `database-testing.md` (fa
 
 - `npm test` runs every `tests/**/*.test.ts` file on Node's test runner, with `APP_ENV=testing`. `npx mimar test tests/feature/posts.test.ts` runs one file, and `--filter="drafts"` runs the tests whose name matches.
 - `tests/setup.ts` exports `test`, made by `defineTests(app, …)`, with the test environment (sessions in memory, low hashing cost, pages without a Vite build). Every test gets its own copy of the application, and `refreshDatabase: true` runs each test in a transaction on its own database, rolled back at the end. Never clean tables or create them in a test: tables come from the migrations.
-- Put feature tests in `tests/feature/<resource>.test.ts`, as the starter does (`tests/feature/settings/profile.test.ts`). Import `test` from `app/tests/setup` and assertions from `node:assert/strict`.
+- Put feature tests in `tests/feature/<resource>.test.ts`, as `tests/feature/welcome.test.ts` is. Import `test` from `app/tests/setup` and assertions from `node:assert/strict`.
 - Test the application, not the framework: no tests that routing, validation rules or middleware work in general.
 
 ## The checklist for each endpoint
 
 For every route that shows or changes data, cover:
 
-1. A guest: redirected to `/login` (pages), or 401 (API).
+1. A guest: 401 (`assertUnauthorized()`) while the application has no sign-in page, and from the API; once `auth.pages` names one, pages redirect there (`assertRedirect('/login')`).
 2. Another user: 403, or 404 when they must not learn the record exists.
 3. Invalid input: the error on the expected field, and nothing written.
 4. The work done: the response or redirect, the rows in the database, and side effects such as mail.
@@ -31,9 +31,9 @@ import { users } from 'app/database/factories/user'
 import { Post } from 'app/models/post'
 import { test } from 'app/tests/setup'
 
-test('guests are sent to sign in', async (app) => {
-    ;(await app.get('/posts')).assertRedirect('/login')
-    ;(await app.post('/posts', { form: { title: 'Hello', body: 'World' } })).assertRedirect('/login')
+test('guests may not see or write posts', async (app) => {
+    ;(await app.get('/posts')).assertUnauthorized()
+    ;(await app.post('/posts', { form: { title: 'Hello', body: 'World' } })).assertUnauthorized()
 })
 
 test('a user sees their own posts, not anyone else’s', async (app) => {
@@ -75,7 +75,7 @@ test('a user writes a post', async (app) => {
 
 - `app.get(path)`, `post`, `put`, `patch`, `delete`, with `{ form }` for browser forms, `{ json }` for JSON, `{ query }`, `{ headers }`.
 - `app.actingAs(user)` is a client signed in as `user`. `app.from('/posts/create')` sets the page a failed form is sent back to. `app.withToken(token)` sends a bearer token (API routes).
-- A client keeps its cookies, so a session carries across its requests. To test signing in itself, post the form (`tests/support.ts` has `signIn`).
+- A client keeps its cookies, so a session carries across its requests. `actingAs` is enough for every test but one of a sign-in form itself, which posts the form.
 - Pages: `response.assertInertia('Posts/Show', (page) => page.where('post.title', 'Hello').has('comments', 2).missing('draft'))`.
 
 ## Assertions

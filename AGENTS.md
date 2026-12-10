@@ -41,7 +41,7 @@ Mimar follows Laravel's design, but it is new, so **do not guess its API from La
 - Services are bound in a provider and read with `resolve(Key)`.
 - Never read `process.env`: framework settings come from `.env`, your own from a section in `config/`.
 - Never use `Date`: use `now()`, `today()` and `Temporal`, so that tests control the clock.
-- Import the application's files as `app/…` without `.ts` (`app/models/post`). Pages and components are imported with their `.tsx` (`app/resources/js/components/button.tsx`). Pages import server code with `import type` only.
+- Import the application's files as `app/…` without `.ts` (`app/models/post`). Pages and components are imported with their `.tsx` (`app/resources/js/components/logo.tsx`). Pages import server code with `import type` only.
 - Links come from handlers, never from written paths: `route(posts.show, { post })` or `redirectRoute(…)` on the server; `routes.posts.show({ post: post.id })` from `app/generated/routes` in pages.
 - Write few comments: only a non-obvious _why_.
 
