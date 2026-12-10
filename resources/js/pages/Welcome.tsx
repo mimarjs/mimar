@@ -1,6 +1,5 @@
-import { Head, Link, usePage } from '@inertiajs/react'
+import { Head, usePage } from '@inertiajs/react'
 import type { SharedProps } from 'mimarjs/client'
-import { routes } from 'app/generated/routes'
 import { Logo } from 'app/resources/js/components/logo.tsx'
 
 const steps = [
@@ -13,31 +12,13 @@ const steps = [
 ]
 
 export default function Welcome() {
-    const { name, auth } = usePage<SharedProps>().props
-    const button = 'rounded-md px-4 py-2 text-sm font-medium'
-    const primary = 'bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200'
+    const { name } = usePage<SharedProps>().props
     return (
         <div className="flex min-h-dvh flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-white">
             <Head title="Welcome" />
             <header className="mx-auto flex w-full max-w-5xl items-center gap-2 px-6 py-4">
                 <Logo className="size-8" />
                 <span className="font-semibold">{name}</span>
-                <nav className="ms-auto flex gap-2">
-                    {auth.user === null ? (
-                        <>
-                            <Link href={routes.auth.login.create()} className={`${button} hover:bg-zinc-200 dark:hover:bg-zinc-800`}>
-                                Sign in
-                            </Link>
-                            <Link href={routes.auth.register.create()} className={`${button} ${primary}`}>
-                                Create an account
-                            </Link>
-                        </>
-                    ) : (
-                        <Link href={routes.dashboard.show()} className={`${button} ${primary}`}>
-                            Dashboard
-                        </Link>
-                    )}
-                </nav>
             </header>
             <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 px-6 py-12">
                 <div className="max-w-2xl">

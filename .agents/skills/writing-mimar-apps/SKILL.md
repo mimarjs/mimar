@@ -56,7 +56,7 @@ Jobs, events, scheduled tasks, durable workflows and the cache have their own sk
 | Thing                          | Place                                                                                                                        |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | Routes                         | `routes/web.ts` for pages (sessions, CSRF, Inertia); `routes/api.ts` for JSON under `/api` (`npx mimar install:api` adds it) |
-| Handlers                       | `app/http/handlers/<resource>.ts`; a sub-folder for a group (`settings/profile.ts`)                                          |
+| Handlers                       | `app/http/handlers/<resource>.ts`; a sub-folder for a group (`admin/users.ts`)                                               |
 | Validation inputs              | In the handler file that uses them; `app/http/inputs/<name>.ts` when several handlers share one                              |
 | Middleware                     | `app/http/middleware/`                                                                                                       |
 | Models                         | `app/models/<model>.ts`, one per file, found at startup                                                                      |
